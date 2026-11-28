@@ -1,37 +1,13 @@
 # Chilean soil archaea: paired iDNA/eDNA communities
 
-This repository contains processed data, the preserved R analysis snapshot,
-and current figure-layout recipes supporting **“Soil archaeal communities in
-intra- and extracellular DNA share broad regional patterns but diverge locally
-along the Chilean Coastal Cordillera.”** The manuscript was submitted to
-Applied Soil Ecology in September 2026; no acceptance is asserted.
+Analysis code and processed data for **“Soil archaeal communities in intra- and extracellular DNA share broad regional patterns but diverge locally along the Chilean Coastal Cordillera.”** The dissertation compares operational iDNA and eDNA pools across four sites and five soil depths.
 
-The 23 October 2026 synchronization corrects the figure map and adds the
-[submitted-figure layout entry](release_2026-10-23/README.md). It does not refit
-models, alter the submitted manuscript, or present the older plotting scripts
-as pixel-identical renderers of the final submitted figures.
+## Dissertation V21 and journal revision R1
 
-The analysis compares operational intracellular-DNA (iDNA) and
-extracellular-DNA (eDNA) fractions across four Chilean sites and five soil
-depths. DNA fraction is not treated as a direct live/dead classification, and
-archaeal sequence proportion is not interpreted as absolute abundance,
-activity, viability, or DNA mass.
-
-Raw demultiplexed 16S rRNA gene sequences are available from the European
-Nucleotide Archive under [PRJEB73502](https://www.ebi.ac.uk/ena/browser/view/PRJEB73502).
-The repository provides the processed tables needed by the scripts below.
-Thesis supplements and the journal-to-thesis numbering map are available in
-[Zenodo version 1.0.6](https://doi.org/10.5281/zenodo.23958664).
-
-## Current source-paper V16 outputs — 5 November 2026
-
-Zenodo 1.0.6 contains the current thesis Appendix B figures and tables.
-The latest Fig. 2B / Fig. S4 labels use “function unresolved”; the older
-23 October layout recipes below precede those label revisions and are retained
-as historical renderers, not exact reproductions of the current V16 artwork.
-The analysis snapshot is unchanged in this documentation update. Protocol B1
-in Zenodo remains the historical public protocol; the local revised protocol
-awaits source verification of the TE-buffer preparation detail.
+- [R1 analysis additions](dissertation_v21/README.md) reproduce the profile-synchronized test in Table B2 and the exploratory carbon and nitrogen correlations in Table B5.
+- [Zenodo 1.0.8](https://doi.org/10.5281/zenodo.24613367) contains the current Appendix B workbook (Tables B1–B5), Figures B1–B6 and revised Protocol B1. R1 supplementary tables S1–S5 correspond to dissertation tables B1–B5. The [collection DOI](https://doi.org/10.5281/zenodo.23192642) identifies all releases.
+- [ENA PRJEB73502](https://www.ebi.ac.uk/ena/browser/view/PRJEB73502) contains the raw amplicon reads.
+- The [October layout guide](release_2026-10-23/README.md) documents the historical figure snapshot. The archived artwork for V21 is in Appendix B on Zenodo.
 
 ## Start here
 
@@ -44,11 +20,11 @@ Rscript scripts/97_round48_paired_concordance_and_control_sensitivity.R
 
 The first script creates the core diversity and community summaries. The
 second reconstructs the 39 complete iDNA/eDNA horizon pairs, paired-community
-concordance, restricted fraction test, and conservative negative-control
+concordance, pair-restricted DNA-pool test, and conservative negative-control
 sensitivity analyses. Other analysis scripts are independent audits or use
 the same processed inputs.
 
-## Current figure map
+## October figure and script map
 
 | Manuscript label | Scientific role | Script(s) |
 | --- | --- | --- |
@@ -64,8 +40,7 @@ the same processed inputs.
 
 Several script filenames retain historical figure numbers. The submitted
 manuscript has four main and six supplementary figures, not seven supplements.
-The current map above and the separate layout recipe are authoritative for
-figure identification. Historical ASV-overlap and profile-offset audit scripts
+The map above identifies scripts from the historical plotting workflow. Historical ASV-overlap and profile-offset audit scripts
 remain in the repository but are not current supplementary figure labels.
 
 To reproduce historical house-style plot variants (before final author layout):
