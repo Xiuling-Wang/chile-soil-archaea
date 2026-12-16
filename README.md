@@ -2,14 +2,15 @@
 
 Analysis code and processed data for **“Soil archaeal communities in intra- and extracellular DNA share broad regional patterns but diverge locally along the Chilean Coastal Cordillera.”** The dissertation compares operational iDNA and eDNA pools across four sites and five soil depths.
 
-## Dissertation V21 and journal revision R1
+## Dissertation V95 · Chapter 3
 
-- [R1 analysis additions](dissertation_v21/README.md) reproduce the profile-synchronized test in Table B2 and the exploratory carbon and nitrogen correlations in Table B5.
-- [Zenodo 1.0.8](https://doi.org/10.5281/zenodo.24613367) contains the current Appendix B workbook (Tables B1–B5), Figures B1–B6 and revised Protocol B1. R1 supplementary tables S1–S5 correspond to dissertation tables B1–B5. The [collection DOI](https://doi.org/10.5281/zenodo.23192642) identifies all releases.
-- [ENA PRJEB73502](https://www.ebi.ac.uk/ena/browser/view/PRJEB73502) contains the raw amplicon reads.
-- The [October layout guide](release_2026-10-23/README.md) documents the historical figure snapshot. The archived artwork for V21 is in Appendix B on Zenodo.
+- [Dissertation V95](dissertation_v95/README.md) provides the [paired soil data](dissertation_v95/inputs/soil.tsv), ten-property models for Figure 16 and Table B3, and archaeal sequence proportion correlations for Table B5. Depth is analysed separately. The V95 tables use revised Santa Gracia depth assignments and exclude soil phosphorus measurements and ratios.
+- [Zenodo 1.1.0](https://doi.org/10.5281/zenodo.25267223) provides **Tables B1–B5** and **Protocol B1**. The supplementary figures appear in the dissertation. See also [all data releases](https://doi.org/10.5281/zenodo.23192642).
+- [ENA PRJEB73502](https://www.ebi.ac.uk/ena/browser/view/PRJEB73502) contains the amplicon reads.
 
-## Start here
+## Journal analyses and earlier dissertation code
+
+[The R1 and V21 additions](dissertation_v21/README.md) include the profile-synchronized test in Table B2. The journal supplement uses S1–S5 for B1–B5. The [October layout guide](release_2026-10-23/README.md) describes the figure snapshot. The original `data/env_2024.csv` and journal scripts remain available for reproduction of the earlier analyses. Use `dissertation_v95/run.R` for the updated chapter.
 
 Run commands from the repository root. The main analysis backbone is:
 
@@ -134,8 +135,8 @@ non-archaeal taxonomic composition. See `DATA_NOTES.md` for validation details.
 Personal filesystem paths, workstation logs, and the original person-named
 tree filename were removed from the public release. Scientific sample IDs,
 site labels, and site coordinates remain because they are analysis variables,
-not personal identifiers. File-level SHA-256 hashes are listed in
-`REPRODUCIBILITY_MANIFEST.tsv`.
+not personal identifiers. The historical file inventory is in
+`REPRODUCIBILITY_MANIFEST.tsv`. The V95 hashes are in
+`dissertation_v95/SHA256SUMS.txt`.
 
-No software or data reuse license has yet been declared in this repository.
-
+The separate Zenodo dataset carries its own licence. No repository-wide licence has been declared here.
