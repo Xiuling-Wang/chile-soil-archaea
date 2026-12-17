@@ -2,14 +2,14 @@
 
 ## Run from the repository root
 
-Download `Tables_B1-B5_Archaea.xlsx` from [Zenodo 1.1.0](https://doi.org/10.5281/zenodo.25267223). `SUPP` must point to the folder containing the unzipped files. Set `OUT` to a separate results directory. The script checks the calculated tables against the release and records the R session.
+Download `Tables_B1-B6_Archaea.xlsx` from [Zenodo 1.1.1](https://doi.org/10.5281/zenodo.25336667). `SUPP` must point to the folder containing the unzipped files. Set `OUT` to a separate results directory. The script checks the calculated tables against the release and records the R session.
 
 Tested with R 4.5.1, vegan 2.7-2, permute 0.9-8, rdacca.hp 1.1-1 and readxl 1.4.5.
 
 ```sh
-SUPP="/path/to/V95_Supplementary_Materials"
-OUT="results_v95_archaea"
-Rscript --vanilla dissertation_v95/run.R "$SUPP" "$OUT"
+SUPP="/path/to/supplementary_materials"
+OUT="results_archaea"
+Rscript --vanilla soil_analysis/run.R "$SUPP" "$OUT"
 ```
 
 Keep [the 202-read table](../data/arc_60cm_202rare/asv_202.txt) in its repository location. The script matches the 95 library IDs to the paired soil table, then analyses iDNA and eDNA separately.
@@ -30,5 +30,15 @@ At Santa Gracia (SG), pH and conductivity follow the depth register. Total C, to
 For an independent reconstruction, use the [pinned 2024 metadata](https://github.com/Xiuling-Wang/chile-soil-archaea/blob/c9d29a18e5276762728497a8f25d0c92988eab6e/data/env_2024.csv) and the optional command below. Only the original archived file is accepted. The distributed table already has the corrected layer order.
 
 ```sh
-Rscript --vanilla dissertation_v95/soil.R /path/to/env_2024.csv archaea reproduced_soil.tsv
+Rscript --vanilla soil_analysis/soil.R /path/to/env_2024.csv archaea reproduced_soil.tsv
 ```
+
+## Additional summaries
+
+`Site_depth_coverage.tsv` reports the number of contributing libraries, same-soil pairs and mean archaeal proportions for each site and depth. `Archaeal_shares.tsv` compares the two pools within each soil, both for all 60 soils and for the 39 pairs used in the community analyses. Positive differences indicate a higher proportion in eDNA. Differences are in percentage points.
+
+The denominator for Table B1 is the sum of archaeal and bacterial reads before rarefaction. The archived `NON_ARCHAEAL_TOTAL` row combines bacterial, unassigned and eukaryotic reads. The two counts in `inputs/outside_domains.tsv` remove the latter two categories from each library total. The included table is sufficient to run the analysis. Given the original count matrix before aggregation, `Rscript --vanilla soil_analysis/prepare_totals.R /path/to/file_A.txt totals.tsv` reproduces these columns using only the 120 library IDs in `inputs/soil.tsv`.
+
+## B6 · Archaeal classes
+
+Table B6 reports the composition of archaeal reads within each retained library. The script reconstructs the four class percentages from the archived counts, compares Nitrososphaeria across 11 paired La Campana soils under the original and five filtered conditions, and counts Bathyarchaeia detections in each pool in the Nahuelbuta subsoil. Table B1 uses the proportion of archaeal reads among prokaryotic reads.

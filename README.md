@@ -2,15 +2,15 @@
 
 Analysis code and processed data for **“Soil archaeal communities in intra- and extracellular DNA share broad regional patterns but diverge locally along the Chilean Coastal Cordillera.”** The dissertation compares operational iDNA and eDNA pools across four sites and five soil depths.
 
-## Dissertation V95 · Chapter 3
+## Soil analyses · Chapter 3
 
-- [Dissertation V95](dissertation_v95/README.md) provides the [paired soil data](dissertation_v95/inputs/soil.tsv), ten-property models for Figure 16 and Table B3, and archaeal sequence proportion correlations for Table B5. Depth is analysed separately. The V95 tables use revised Santa Gracia depth assignments and exclude soil phosphorus measurements and ratios.
-- [Zenodo 1.1.0](https://doi.org/10.5281/zenodo.25267223) provides **Tables B1–B5** and **Protocol B1**. The supplementary figures appear in the dissertation. See also [all data releases](https://doi.org/10.5281/zenodo.23192642).
+- [Soil analysis code](soil_analysis/README.md) provides the [paired soil data](soil_analysis/inputs/soil.tsv), ten-property models for Figure 16 and Table B3, and archaeal sequence proportion correlations for Table B5. Depth is analysed separately. The tables use revised Santa Gracia depth assignments and exclude soil phosphorus measurements and ratios.
+- [Zenodo 1.1.1](https://doi.org/10.5281/zenodo.25336667) provides **Tables B1–B6** and **Protocol B1**. Table B6 reports class abundances in 95 libraries and control-filter sensitivity. The supplementary figures appear in the dissertation. See also [all data releases](https://doi.org/10.5281/zenodo.23192642).
 - [ENA PRJEB73502](https://www.ebi.ac.uk/ena/browser/view/PRJEB73502) contains the amplicon reads.
 
 ## Journal analyses and earlier dissertation code
 
-[The R1 and V21 additions](dissertation_v21/README.md) include the profile-synchronized test in Table B2. The journal supplement uses S1–S5 for B1–B5. The [October layout guide](release_2026-10-23/README.md) describes the figure snapshot. The original `data/env_2024.csv` and journal scripts remain available for reproduction of the earlier analyses. Use `dissertation_v95/run.R` for the updated chapter.
+[The paired tests](dissertation_v21/README.md) include the profile-synchronized test in Table B2. The journal supplement uses S1–S5 for B1–B5. The [October layout guide](release_2026-10-23/README.md) describes the figure snapshot. The original `data/env_2024.csv` and journal scripts remain available for reproduction of the earlier analyses. Use `soil_analysis/run.R` for the updated chapter.
 
 Run commands from the repository root. The main analysis backbone is:
 
@@ -127,16 +127,14 @@ Recorded session information is in
 `data/file_A.txt` is a scope-reduced table constructed for this archaeal
 manuscript. It preserves all 1,166 archaeal ASV rows and their counts exactly.
 The 59,488 non-archaeal ASV rows are represented by one
-`NON_ARCHAEAL_TOTAL` row, preserving the exact total prokaryotic read count in
-each library. This retains every quantity used by the read-share, rarefaction, and
-negative-control sensitivity scripts, but it cannot be used to analyse
-non-archaeal taxonomic composition. See `DATA_NOTES.md` for validation details.
+`NON_ARCHAEAL_TOTAL` row, preserving the total number of reads in
+each library. For the archaeal share of prokaryotic sequences, the soil analysis subtracts unassigned and eukaryotic reads from these totals. See `DATA_NOTES.md` for validation details.
 
 Personal filesystem paths, workstation logs, and the original person-named
 tree filename were removed from the public release. Scientific sample IDs,
 site labels, and site coordinates remain because they are analysis variables,
 not personal identifiers. The historical file inventory is in
-`REPRODUCIBILITY_MANIFEST.tsv`. The V95 hashes are in
-`dissertation_v95/SHA256SUMS.txt`.
+`REPRODUCIBILITY_MANIFEST.tsv`. The soil analysis hashes are in
+`soil_analysis/SHA256SUMS.txt`.
 
 The separate Zenodo dataset carries its own licence. No repository-wide licence has been declared here.

@@ -23,12 +23,7 @@ libraries. The public `data/file_A.txt` contains:
 - the original 320 biological-library columns, 27 negative/no-template
   control columns, and six positive-control columns.
 
-The release builder verified that every per-library column sum is identical
-before and after aggregation. The archaeal rows used for taxonomy,
-rarefaction, and control sensitivity are unchanged. This table therefore
-reproduces the manuscript's archaeal sequence proportions and control audits,
-while deliberately withholding taxon-level bacterial/non-archaeal counts that
-are outside this manuscript's scope.
+The aggregate preserves total reads and all archaeal sequences. For archaeal proportions among prokaryotes, use [the soil analysis](soil_analysis/README.md) to subtract unassigned and eukaryotic reads from the total in each of the 120 libraries. Earlier scripts that divide by the full library total use a slightly different denominator.
 
 ## Companion bacterial inputs
 
@@ -38,6 +33,5 @@ Fig. S5. They are not used for the archaeal hypothesis tests.
 
 ## Provenance
 
-Raw sequence data are archived at ENA under PRJEB73502. SHA-256 hashes for
-every public-release file are listed in `REPRODUCIBILITY_MANIFEST.tsv`.
+Raw sequence data are archived at ENA under PRJEB73502. Hashes for the original release are listed in `REPRODUCIBILITY_MANIFEST.tsv`.
 
