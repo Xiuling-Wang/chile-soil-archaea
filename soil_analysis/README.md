@@ -2,7 +2,7 @@
 
 ## Run from the repository root
 
-Download `Tables_B1-B6_Archaea.xlsx` from [Zenodo 1.1.2](https://doi.org/10.5281/zenodo.25368469). `SUPP` must point to the folder containing the unzipped files. Set `OUT` to a separate results directory. The script checks the calculated tables against the release and records the R session.
+Download `Tables_B1-B6_Archaea.xlsx` from [Zenodo 1.1.3](https://doi.org/10.5281/zenodo.25375336). `SUPP` must point to the folder containing the downloaded files. Set `OUT` to a separate results directory. The script checks the calculated tables against the release and records the R session.
 
 Tested with R 4.5.1, vegan 2.7-2, permute 0.9-8, rdacca.hp 1.1-1 and readxl 1.4.5.
 
