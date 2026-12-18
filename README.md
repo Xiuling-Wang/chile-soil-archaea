@@ -5,7 +5,7 @@ Analysis code and processed data for **“Soil archaeal communities in intra- an
 ## Soil analyses · Chapter 3
 
 - [Soil analysis code](soil_analysis/README.md) provides the [paired soil data](soil_analysis/inputs/soil.tsv), ten-property models for Figure 16 and Table B3, and archaeal sequence proportion correlations for Table B5. Depth is analysed separately. The tables use revised Santa Gracia depth assignments and exclude soil phosphorus measurements and ratios.
-- [Zenodo 1.1.1](https://doi.org/10.5281/zenodo.25336667) provides **Tables B1–B6** and **Protocol B1**. Table B6 reports class abundances in 95 libraries and control-filter sensitivity. The supplementary figures appear in the dissertation. See also [all data releases](https://doi.org/10.5281/zenodo.23192642).
+- [Zenodo 1.1.2](https://doi.org/10.5281/zenodo.25368469) provides **Tables B1–B6** and **Protocol B1**. Table B6 reports class abundances in 95 libraries and control-filter sensitivity. The supplementary figures appear in the dissertation. See also [all data releases](https://doi.org/10.5281/zenodo.23192642).
 - [ENA PRJEB73502](https://www.ebi.ac.uk/ena/browser/view/PRJEB73502) contains the amplicon reads.
 
 ## Journal analyses and earlier dissertation code
@@ -138,3 +138,7 @@ not personal identifiers. The historical file inventory is in
 `soil_analysis/SHA256SUMS.txt`.
 
 The separate Zenodo dataset carries its own licence. No repository-wide licence has been declared here.
+
+## Supporting measurements
+
+Archaeal proportions, taxonomic summaries and control sensitivity (Tables B1 and B6). See [reproduction instructions](soil_analysis/README.md#supporting-measurements).

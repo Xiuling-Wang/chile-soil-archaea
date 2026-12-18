@@ -2,7 +2,7 @@
 
 ## Run from the repository root
 
-Download `Tables_B1-B6_Archaea.xlsx` from [Zenodo 1.1.1](https://doi.org/10.5281/zenodo.25336667). `SUPP` must point to the folder containing the unzipped files. Set `OUT` to a separate results directory. The script checks the calculated tables against the release and records the R session.
+Download `Tables_B1-B6_Archaea.xlsx` from [Zenodo 1.1.2](https://doi.org/10.5281/zenodo.25368469). `SUPP` must point to the folder containing the unzipped files. Set `OUT` to a separate results directory. The script checks the calculated tables against the release and records the R session.
 
 Tested with R 4.5.1, vegan 2.7-2, permute 0.9-8, rdacca.hp 1.1-1 and readxl 1.4.5.
 
@@ -42,3 +42,13 @@ The denominator for Table B1 is the sum of archaeal and bacterial reads before r
 ## B6 · Archaeal classes
 
 Table B6 reports the composition of archaeal reads within each retained library. The script reconstructs the four class percentages from the archived counts, compares Nitrososphaeria across 11 paired La Campana soils under the original and five filtered conditions, and counts Bathyarchaeia detections in each pool in the Nahuelbuta subsoil. Table B1 uses the proportion of archaeal reads among prokaryotic reads.
+
+## Supporting measurements
+
+The calculation uses data/file_A.txt, the site, profile and depth keys in inputs/soil.tsv and the read exclusions in inputs/outside_domains.tsv. The paired counts are 50/60 overall and 37/39 after the 202-read cutoff. Taxon_library and Taxon_means use unrarefied counts within the retained libraries. LC_genera ranks named genera before and after exclusion of ASVs detected in any of the 27 negative controls.
+
+Run with Python 3.9 or later from the repository root. The script writes TSV files in the output directory.
+
+```sh
+python3 soil_analysis/support.py "$OUT"
+```
