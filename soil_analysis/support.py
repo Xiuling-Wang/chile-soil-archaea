@@ -11,8 +11,11 @@ def read(path,sep='\t'):
 def save(name,header,rows):
     with (out/(name+'.tsv')).open('w',newline='',encoding='utf-8') as h:
         w=csv.writer(h,delimiter='\t',lineterminator='\n')
-        w.writerow(header)
-        w.writerows(rows)
+        # Keep the SILVA source key for selection and use the accepted spelling in the tables.
+        def display(row):
+            return [v.replace('Nitrocosmicus','Nitrosocosmicus') if isinstance(v,str) else v for v in row]
+        w.writerow(display(header))
+        w.writerows(display(row) for row in rows)
     print(name,len(rows))
 
 from collections import defaultdict
