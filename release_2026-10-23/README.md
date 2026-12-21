@@ -1,5 +1,7 @@
 # Submitted-figure layout entry — 23 October 2026
 
+For the updated article, see the [journal figure guide](../journal_figures/README.md). The following instructions describe the October submission.
+
 The submitted paper has **Figures 1–4 and S1–S6**. This directory makes the
 final author-layout workflow explicit without rerunning statistical models.
 
@@ -32,7 +34,7 @@ inference remain in the root analysis snapshot.
 `INPUT_SHA256.json` fingerprints the supplied inputs;
 `SUBMITTED_FIGURE_SHA256.json` fingerprints the untouched submitted originals
 for provenance. PDF byte hashes can differ with metadata or renderer versions.
-The current submitted files remain the authority for final appearance.
+These checksums identify the October originals.
 
 This addition does not include manuscripts, private correspondence, personal
 filesystem paths, isolate materials or raw sequence data. No new licence is
