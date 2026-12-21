@@ -46,6 +46,8 @@ python3 journal_figures/render.py --models ../archaea-model-tables --out ../arch
 | S5 | [trees.R](trees.R) uses the Thermoplasmatota and Nanoarchaeota panel. | Repeated phylum placeholders are unclassified at class and order. |
 | S6 | [layers.R](layers.R) and [figS6.py](figS6.py) use the count table, taxonomy and [site-by-pool means](../release_2026-10-23/inputs/S6_site_pool_values.csv). | Symbols in the size key and matrix share an outline width. Asterisks flag ASVs detected in control libraries. |
 
+**Reading the trees.** In Fig. 2B, S4 and S5, pale dashed lines connect reference sequences to their source and, where available, their functional annotation. The lines stop before neighbouring bubbles. Only study ASV rows carry abundance bubbles and sample counts. The eight site and DNA pool labels align with the bubble centres. The “Samples detected” and “Functional annotation” headings are offset slightly to the right for clearance. Each reference-source key lists its categories in one column.
+
 **Tree keys.** Fig. 2B, S4 and S5 share one abundance scale and a bootstrap key. Open circles represent zero. The renderer writes ASV memberships, symbol sizes and support values to `*_marks.csv` and `*_nodes.csv`. The source site code NB is displayed as NA for Nahuelbuta.
 
 ## Author layout and visual validation

@@ -113,7 +113,6 @@ def fig2():
     for s, t in updates:
         K.put(pg, s, t, align="left" if t.startswith("Thermo") else "right", stretch="match")
     doc = trim(doc, 676.3637084960938)
-    change(doc, b"(e)-53.000005(s)]TJ", b"(e)]TJ")
     output(doc, "2")
 
 

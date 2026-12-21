@@ -6,6 +6,8 @@ Analysis code and processed data for **“Soil archaeal communities in intra- an
 
 The [figure guide](journal_figures/README.md) maps **Figures 1–4 and S1–S6** to their current plotting code. Run [render.py](journal_figures/render.py) from the repository root. It can draw the public layers from processed counts, the phylogeny and existing artwork. The complete proof layout uses additional author files kept outside the repository. The guide lists the inputs and checks for each mode.
 
+[Fig. 2B and Figs. S4–S5](journal_figures/trees.R) use the same tree layout. Pale dashed lines link reference sequences to their sources and annotations. The labelled bubble columns and sample counts refer to the study ASVs.
+
 ```sh
 python3 journal_figures/render.py --out ../archaea-plots
 ```

@@ -128,7 +128,7 @@ draw <- function(name) {
   first_y <- if(name=="Fig2") 306 else 118
   last_y <- H - 103
   col_x <- 281.5 + (0:7)*19.1
-  labels_x <- 35; src_x <- 215; n_x <- 431; func_x <- 450
+  labels_x <- 35; src_x <- 215; n_x <- 436; func_x <- 452
   ord <- order(s$centres,decreasing=TRUE)
   # Allocate extra row height only where the largest neighbouring circles need it.
   diam <- matrix(diameter(val),ncol=8);diam[!s$asv,] <- 0
@@ -167,18 +167,50 @@ draw <- function(name) {
   bins <- findInterval(nd,c(65,75,85,95))
   take <- which(!is.na(bins)&bins>0); nodes <- length(s$tree$tip.label)+take
   dot(fx(phy$xx[nodes]),fy(phy$yy[nodes]),node_size[bins[take]],node_color[bins[take]],"#555555",.42)
-  baseline <- first_y-9
-  title_y <- first_y-66
-  label(labels_x,baseline-13,"ASV ID   Class; Order",8.25,"bold")
-  label(src_x-8,baseline-11,"Reference source",7.9,"bold")
-  label(mean(col_x),title_y,"Site \u00d7 DNA pool",8.7,"bold",just="centre")
+  # Align column headings just above the first occupied row. The top row of
+  # the two Crenarchaeota panels is a reference, with no abundance symbols.
+  baseline <- first_y - 11.5
+  first_ink <- min(yy[row(diam)] - diam/2 + ifelse(diam>0,0,Inf))
+  head_y <- min(first_y - 4, first_ink - 4.4)
+  label(labels_x,baseline,"ASV ID   Class; Order",8.25,"bold")
+  label(src_x-8,baseline,"Reference source",7.9,"bold")
+  # Keep the rotated labels centred on their bubbles. Only the two
+  # right-hand headings need extra horizontal clearance, not the data rows.
+  pool_size <- 7.0
+  title_size <- 8.3
+  samples_head_x <- n_x + 3.5
+  function_head_x <- func_x + 9
+  label(mean(col_x),head_y-42,"Site \u00d7 DNA pool",title_size,"bold",just="centre")
   for (j in seq_along(groups)) {
-    head <- gsub("_","  ",sub("NB","NA",groups[j],fixed=TRUE),fixed=TRUE)
-    label(col_x[j],baseline-3,head,8.1,just="left",angle=90)
+    head <- gsub("_"," ",sub("NB","NA",groups[j],fixed=TRUE),fixed=TRUE)
+    label(col_x[j],head_y,head,pool_size,just="left",angle=90)
   }
-  label(n_x,title_y-2,"Samples",8.05,"bold",just="centre")
-  label(n_x,title_y+8,"detected",8.05,"bold",just="centre")
-  label(func_x,baseline-26,"Functional",8.1,"bold");label(func_x,baseline-16,"annotation",8.1,"bold")
+  label(samples_head_x,baseline-9,"Samples",7.35,"bold",just="centre")
+  label(samples_head_x,baseline,"detected",7.35,"bold",just="centre")
+  label(function_head_x,baseline-9,"Functional",8.1,"bold")
+  label(function_head_x,baseline,"annotation",8.1,"bold")
+  # Only bridge the unoccupied space between fields of a reference sequence.
+  width_pt <- function(txt, size, face="plain") {
+    grob <- textGrob(txt,gp=gpar(fontfamily="Helvetica",fontface=face,fontsize=size))
+    convertWidth(grobWidth(grob),"bigpts",valueOnly=TRUE)
+  }
+  leader <- function(left,right,py) {
+    if (right-left < 6) return(invisible(NULL))
+    # Trim the dashed segments to leave clear air around all neighbouring disks.
+    segment <- function(a,b) {
+      if (b-a>=6) grid.segments(x(a),y(py),x(b),y(py),
+          gp=gpar(col="#B7C4CA",lwd=.53,lty="36",lineend="round"))
+    }
+    for (j in seq_along(col_x)) {
+      margin <- (diam[,j]/2 + 1.9)^2 - (yy-py)^2
+      if (!any(margin>0 & diam[,j]>0)) next
+      gap <- sqrt(max(margin[diam[,j]>0]))
+      if (col_x[j]+gap<=left || col_x[j]-gap>=right) next
+      segment(left,col_x[j]-gap)
+      left <- col_x[j]+gap
+    }
+    segment(left,right)
+  }
   for(i in seq_len(nrow(rr))) {
     py <- yy[i]
     if(s$asv[i]) {
@@ -186,41 +218,53 @@ draw <- function(name) {
       label(labels_x,py,rr$display_label[i],7.65,"bold",color)
       fill <- rep(unname(site_col),each=2);fill[val[i,]==0] <- "white"
       dot(col_x,rep(py,8),diam[i,],fill)
-      label(n_x,py,paste0(rr$overall_detected_samples[i],"/",rr$overall_samples[i]),7.7,just="centre")
+      label(n_x,py,paste0(rr$overall_detected_samples[i],"/",rr$overall_samples[i]),7.25,just="centre")
       label(func_x,py,rr$potential_guild_code[i],7.35,col=color)
     } else {
       label(labels_x,py,rr$display_label[i],7.65,"italic","#505050")
       ref <- rr$ref_source_tag[i]; tag <- rr$ref_context_tag[i]
       if (!is.na(ref) && nzchar(ref)) {
+        leader(labels_x+width_pt(rr$display_label[i],7.65,"italic")+3.3,src_x-4.2,py)
+        if (!is.na(tag) && nzchar(tag)) leader(src_x+7+width_pt(ref,7.35)+3.3,func_x-4.5,py)
         stopifnot(ref %in% names(source_col));square(src_x+1.5,py,source_col[ref]);label(src_x+7,py,ref,7.35,col=source_col[ref])
       }
       if (!is.na(tag) && nzchar(tag)) label(func_x,py,paste0("ref: ",tag),7.35,col="#505050")
     }
   }
-  # All three stand-alone panels carry the same abundance and node keys.
+  # Keep the four groups compact. All symbols retain their original scales.
   ky <- last_y+18
-  label(8,ky,"Bootstrap support (%)",8.2,"bold")
-  xx <- c(11,55,99,143); key <- c("65\u201374","75\u201384","85\u201394","\u226595")
-  dot(xx,rep(ky+16,4),node_size*1.35,node_color,"#555555",.55)
-  for(i in 1:4) label(xx[i]+4,ky+16,key[i],7.75)
-  sc <- fx(.1)-fx(0);line(9,ky+46,9+sc,ky+46,"#535353",.85)
-  line(9,ky+44,9,ky+48,"#535353",.8);line(9+sc,ky+44,9+sc,ky+48,"#535353",.8)
-  label(9,ky+59,"0.10 substitutions/site",7.65)
-  label(185,ky,"Reference source",8.2,"bold")
+  boot_x <- 51
+  label(boot_x,ky,"Bootstrap support (%)",8.2,"bold")
+  xx <- boot_x+2.5+32*(0:3)
+  key <- c("65\u201374","75\u201384","85\u201394","\u226595")
+  dot(xx,rep(ky+13.5,4),node_size*1.35,node_color,"#555555",.55)
+  for(i in 1:4) label(xx[i]+4,ky+13.5,key[i],7.75)
+  sc <- fx(.1)-fx(0)
+  sy <- ky+32
+  line(boot_x,sy,boot_x+sc,sy,"#535353",.85)
+  for (sx in c(boot_x,boot_x+sc)) line(sx,sy-2,sx,sy+2,"#535353",.8)
+  label(boot_x,sy+10,"0.10 substitutions/site",7.65)
+  ref_x <- 181
+  label(ref_x,ky,"Reference source",8.2,"bold")
   tags <- names(source_col)[names(source_col) %in% rr$ref_source_tag[!s$asv]]
   for(i in seq_along(tags)){
-    col <- (i-1)%/%4; row <- (i-1)%%4
-    gx <- 188+col*61; gy <- ky+14+row*11
+    gx <- ref_x+2.5; gy <- ky+12+(i-1)*10.1
     square(gx,gy,source_col[tags[i]]);label(gx+5,gy,tags[i],7.35,col=source_col[tags[i]])
   }
-  label(320,ky,"Sites",8.2,"bold")
-  for(i in 1:4){gy<-ky+14+(i-1)*11;dot(323,gy,5,unname(site_col[i]));label(329,gy,c("AZ","SG","LC","NA")[i],7.5)}
-  label(368,ky,"Mean relative abundance (%)",8.2,"bold")
-  # Place like-scaled symbols in two rows so that none touches a label.
+  site_x <- 272
+  label(site_x,ky,if(name=="Fig2") "Site" else "Sites",8.2,"bold")
+  for(i in 1:4) {
+    gy<-ky+12+(i-1)*10.1
+    dot(site_x+2.5,gy,5,unname(site_col[i]))
+    label(site_x+8.5,gy,c("AZ","SG","LC","NA")[i],7.5)
+  }
+  mean_x <- 312
+  label(mean_x,ky,"Mean relative abundance (%)",8.2,"bold")
   for (i in seq_along(key_values)) {
-    v <- key_values[i]; kx <- c(375,430,486)[(i-1)%%3+1]; gy <- ky+18+floor((i-1)/3)*27
+    v <- key_values[i]; kx <- mean_x+c(7,47,89)[(i-1)%%3+1]
+    gy <- ky+14+floor((i-1)/3)*20.5
     dot(kx,gy,diameter(v),if (v==0) "white" else "#787878")
-    label(kx+12,gy,format(v,trim=TRUE,scientific=FALSE),7.8)
+    label(kx+diameter(v)/2+2.65,gy,format(v,trim=TRUE,scientific=FALSE),7.8)
   }
   popViewport();dev.off()
   ids <- which(s$asv)
