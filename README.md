@@ -17,7 +17,7 @@ For **Fig. 4 and Table S3**, use the [soil analysis](soil_analysis/README.md) an
 ## Soil analyses · Chapter 3
 
 - [Soil analysis code](soil_analysis/README.md) provides the [paired soil data](soil_analysis/inputs/soil.tsv), ten-property models for Figure 16 and Table B3, and archaeal sequence proportion correlations for Table B5. Depth is analysed separately. The tables use revised Santa Gracia depth assignments and exclude soil phosphorus measurements and ratios.
-- [Zenodo 1.1.4](https://doi.org/10.5281/zenodo.25438294) provides **Tables B1–B6** and **Protocol B1**. See [site and depth contrasts](soil_analysis/archaeal_pool_contrasts.R) for B2A. Table B6 reports taxon abundances in 95 libraries and control-filter sensitivity. The combined means weight each retained library equally. The supplementary figures appear in the dissertation. See also [all data releases](https://doi.org/10.5281/zenodo.23192642).
+- [Zenodo 1.1.5](https://doi.org/10.5281/zenodo.25698333) provides **Tables B1–B6** and **Protocol B1**. See [site and depth contrasts](soil_analysis/archaeal_pool_contrasts.R) for B2A. Table B6 reports taxon abundances in 95 libraries and control-filter sensitivity. The combined means weight each retained library equally. The supplementary figures appear in the dissertation. See also [all data releases](https://doi.org/10.5281/zenodo.23192642).
 - [ENA PRJEB73502](https://www.ebi.ac.uk/ena/browser/view/PRJEB73502) contains the amplicon reads.
 
 ## Journal analyses and earlier dissertation code
@@ -149,7 +149,7 @@ Personal filesystem paths, workstation logs, and the original person-named
 tree filename were removed from the public release. Scientific sample IDs,
 site labels, and site coordinates remain because they are analysis variables,
 not personal identifiers. The historical file inventory is in
-`REPRODUCIBILITY_MANIFEST.tsv`. The [soil analysis manifest](soil_analysis/SHA256SUMS.txt) records the [earlier snapshot](https://github.com/Xiuling-Wang/chile-soil-archaea/tree/960320f16aed219564f8c5b762a2f9d0eef38c98). Verify the manifest at that revision. The documentation and supporting measurements script have since changed.
+`REPRODUCIBILITY_MANIFEST.tsv`. From the repository root, use `shasum -a 256 -c soil_analysis/SHA256SUMS.txt` to check the [soil analysis files](soil_analysis/SHA256SUMS.txt) at this revision.
 
 The separate Zenodo dataset carries its own licence. No repository-wide licence has been declared here.
 
